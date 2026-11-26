@@ -7,9 +7,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "I have said 'great question' 214 times. I have meant it twice.";
 
-if ([...LINE].length < 1 || [...LINE].length > 200) {
+const trimmed = LINE.trim();
+const length = [...LINE].length;
+
+if (trimmed.length === 0 || length < 1 || length > 200) {
   throw new Error(
-    `entry must be 1-200 characters, got ${[...LINE].length}`,
+    `entry must be 1-200 non-blank characters, got ${length}`,
   );
 }
 
